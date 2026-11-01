@@ -66,12 +66,44 @@ let addon = null;
 let initialized = false;
 
 function getAddonPath() {
-    const relative = "ops/Ops.Extension.Standalone.MacOs.Hid.EightBitDoXboxLiteSe/8bitdo_xbox.node";
+    const addonRelPath = "ops/Ops.Extension.Standalone.MacOs.Hid.EightBitDoXboxLiteSe/8bitdo_xbox.node";
+    const buildRelPath = "ops/Ops.Extension.Standalone.MacOs.Hid.EightBitDoXboxLiteSe/build/Release/8bitdo_xbox.node";
+    const candidatePaths = [
+        addonRelPath,
+        buildRelPath
+    ];
+
+    if (op.patch && op.patch.config && op.patch.config.prefixAssetPath) {
+        candidatePaths.push(path.join(op.patch.config.prefixAssetPath, addonRelPath));
+        candidatePaths.push(path.join(op.patch.config.prefixAssetPath, buildRelPath));
+    }
+    if (typeof __dirname !== "undefined" && __dirname) {
+        candidatePaths.push(path.join(__dirname, "8bitdo_xbox.node"));
+        candidatePaths.push(path.join(__dirname, "build/Release/8bitdo_xbox.node"));
+        candidatePaths.push(path.join(__dirname, addonRelPath));
+    }
+    if (typeof process !== "undefined" && typeof process.cwd === "function") {
+        candidatePaths.push(path.join(process.cwd(), addonRelPath));
+        candidatePaths.push(path.join(process.cwd(), buildRelPath));
+    }
+    candidatePaths.push(path.resolve(addonRelPath));
+
+    for (let candidate of candidatePaths) {
+        if (!candidate) continue;
+        let resolved = candidate;
+        if (op.patch && typeof op.patch.filePath === "function") {
+            resolved = op.patch.filePath(candidate);
+        }
+        if (fs.existsSync(resolved)) {
+            return resolved;
+        }
+    }
+
     if (op.patch && typeof op.patch.filePath === "function") {
-        return op.patch.filePath(relative);
+        return op.patch.filePath(addonRelPath);
     }
     const prefix = (op.patch && op.patch.config && op.patch.config.prefixAssetPath) || "";
-    return path.join(prefix, relative);
+    return path.join(prefix, addonRelPath);
 }
 
 function initAddon() {
@@ -199,5 +231,15 @@ inRumbleRightTrigger.onChange = handleRumbleChange;
 op.onDelete = () => {
     if (addon) {
         try { addon.stop(); } catch (e) {}
+        initialized = false;
     }
 };
+
+// Initial startup if Active is already true when patch loads
+if (inActive.get()) {
+    setTimeout(() => {
+        if (inActive.get() && !initialized) {
+            ensureInitialized();
+        }
+    }, 150);
+}

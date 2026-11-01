@@ -496,37 +496,39 @@ static void ReadCallback(void *refcon, IOReturn result, void *arg0);
 - (void)fireCallback:(XboxControllerInputState)state {
     if (!_callback) return;
     
-    NSMutableArray *btnsArray = [NSMutableArray array];
-    if (state.buttons & XBOX_BTN_MENU) [btnsArray addObject:@"Menu"];
-    if (state.buttons & XBOX_BTN_VIEW) [btnsArray addObject:@"View"];
-    if (state.buttons & XBOX_BTN_A) [btnsArray addObject:@"A"];
-    if (state.buttons & XBOX_BTN_B) [btnsArray addObject:@"B"];
-    if (state.buttons & XBOX_BTN_X) [btnsArray addObject:@"X"];
-    if (state.buttons & XBOX_BTN_Y) [btnsArray addObject:@"Y"];
-    if (state.buttons & XBOX_BTN_DPAD_UP) [btnsArray addObject:@"Dpad Up"];
-    if (state.buttons & XBOX_BTN_DPAD_DOWN) [btnsArray addObject:@"Dpad Down"];
-    if (state.buttons & XBOX_BTN_DPAD_LEFT) [btnsArray addObject:@"Dpad Left"];
-    if (state.buttons & XBOX_BTN_DPAD_RIGHT) [btnsArray addObject:@"Dpad Right"];
-    if (state.buttons & XBOX_BTN_LB) [btnsArray addObject:@"LB"];
-    if (state.buttons & XBOX_BTN_RB) [btnsArray addObject:@"RB"];
-    if (state.buttons & XBOX_BTN_LS_CLICK) [btnsArray addObject:@"LS Click"];
-    if (state.buttons & XBOX_BTN_RS_CLICK) [btnsArray addObject:@"RS Click"];
-    if (state.buttons & XBOX_BTN_GUIDE) [btnsArray addObject:@"Guide"];
-    if (state.buttons & XBOX_BTN_SHARE) [btnsArray addObject:@"Share"];
-    
-    NSError *error;
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:@{
-        @"type": @"input",
-        @"buttons": btnsArray,
-        @"ls": @[@(state.ls_x), @(state.ls_y)],
-        @"rs": @[@(state.rs_x), @(state.rs_y)],
-        @"lt": @(state.lt),
-        @"rt": @(state.rt)
-    } options:0 error:&error];
-    
-    if (jsonData) {
-        NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-        _callback(state, [jsonString UTF8String], _callbackContext);
+    @autoreleasepool {
+        NSMutableArray *btnsArray = [NSMutableArray array];
+        if (state.buttons & XBOX_BTN_MENU) [btnsArray addObject:@"Menu"];
+        if (state.buttons & XBOX_BTN_VIEW) [btnsArray addObject:@"View"];
+        if (state.buttons & XBOX_BTN_A) [btnsArray addObject:@"A"];
+        if (state.buttons & XBOX_BTN_B) [btnsArray addObject:@"B"];
+        if (state.buttons & XBOX_BTN_X) [btnsArray addObject:@"X"];
+        if (state.buttons & XBOX_BTN_Y) [btnsArray addObject:@"Y"];
+        if (state.buttons & XBOX_BTN_DPAD_UP) [btnsArray addObject:@"Dpad Up"];
+        if (state.buttons & XBOX_BTN_DPAD_DOWN) [btnsArray addObject:@"Dpad Down"];
+        if (state.buttons & XBOX_BTN_DPAD_LEFT) [btnsArray addObject:@"Dpad Left"];
+        if (state.buttons & XBOX_BTN_DPAD_RIGHT) [btnsArray addObject:@"Dpad Right"];
+        if (state.buttons & XBOX_BTN_LB) [btnsArray addObject:@"LB"];
+        if (state.buttons & XBOX_BTN_RB) [btnsArray addObject:@"RB"];
+        if (state.buttons & XBOX_BTN_LS_CLICK) [btnsArray addObject:@"LS Click"];
+        if (state.buttons & XBOX_BTN_RS_CLICK) [btnsArray addObject:@"RS Click"];
+        if (state.buttons & XBOX_BTN_GUIDE) [btnsArray addObject:@"Guide"];
+        if (state.buttons & XBOX_BTN_SHARE) [btnsArray addObject:@"Share"];
+        
+        NSError *error;
+        NSData *jsonData = [NSJSONSerialization dataWithJSONObject:@{
+            @"type": @"input",
+            @"buttons": btnsArray,
+            @"ls": @[@(state.ls_x), @(state.ls_y)],
+            @"rs": @[@(state.rs_x), @(state.rs_y)],
+            @"lt": @(state.lt),
+            @"rt": @(state.rt)
+        } options:0 error:&error];
+        
+        if (jsonData) {
+            NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+            _callback(state, [jsonString UTF8String], _callbackContext);
+        }
     }
 }
 

@@ -16,24 +16,21 @@
         ]
       },
       "xcode_settings": {
+        "CLANG_ENABLE_OBJC_ARC": "YES",
         "OTHER_CFLAGS": [
-          "-fno-objc-arc"
+          "-fobjc-arc"
         ],
         "OTHER_CPLUSPLUSFLAGS": [
           "-std=c++17",
           "-stdlib=libc++",
-          "-fno-objc-arc"
+          "-fobjc-arc"
         ],
         "OTHER_LDFLAGS": [
           "-framework IOKit",
           "-framework Foundation"
         ],
-        "MACOSX_DEPLOYMENT_TARGET": "10.15"
-      },
-      "cflags+": ["-arch x86_64", "-arch arm64", "-fno-objc-arc"],
-      "ldflags+": ["-arch x86_64", "-arch arm64"],
-      "xcode_settings": {
-        "ARCHS": ["x86_64", "arm64"]
+        "MACOSX_DEPLOYMENT_TARGET": "12.0",
+        "ARCHS": ["arm64"]
       }
     }
   ]

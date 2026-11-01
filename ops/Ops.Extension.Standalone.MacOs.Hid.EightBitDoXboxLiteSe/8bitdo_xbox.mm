@@ -17,7 +17,9 @@ static void NativeControllerCallback(XboxControllerInputState state, const char 
     ControllerEventData* event = new ControllerEventData();
     event->jsonStr = jsonString;
     
+    napi_acquire_threadsafe_function(g_ts_fn);
     napi_status status = napi_call_threadsafe_function(g_ts_fn, event, napi_tsfn_nonblocking);
+    napi_release_threadsafe_function(g_ts_fn, napi_tsfn_release);
     if (status != napi_ok) {
         delete event;
     }
@@ -113,31 +115,34 @@ napi_value Stop(napi_env env, napi_callback_info info) {
 // Exports: isConnected() -> Boolean
 napi_value IsConnected(napi_env env, napi_callback_info info) {
     @autoreleasepool {
-        BOOL connected = [[XboxControllerManager sharedManager] isConnected];
+        BOOL connected = [[XboxControllerManager sharedManager] isDeviceConnected];
         napi_value ret = nullptr;
         napi_get_boolean(env, (bool)connected, &ret);
         return ret;
     }
 }
 
-// Exports: setVibration(leftMotor, rightMotor)
-napi_value SetVibration(napi_env env, napi_callback_info info) {
-    size_t argc = 2;
-    napi_value args[2] = {nullptr};
+// Exports: setRumble(left, right, leftTrigger, rightTrigger)
+napi_value SetRumble(napi_env env, napi_callback_info info) {
+    size_t argc = 4;
+    napi_value args[4] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
     
-    double leftMotor = 0.0;
-    double rightMotor = 0.0;
+    double left = 0.0;
+    double right = 0.0;
+    double leftTrigger = 0.0;
+    double rightTrigger = 0.0;
     
-    if (argc > 0) {
-        napi_get_value_double(env, args[0], &leftMotor);
-    }
-    if (argc > 1) {
-        napi_get_value_double(env, args[1], &rightMotor);
-    }
+    if (argc > 0) napi_get_value_double(env, args[0], &left);
+    if (argc > 1) napi_get_value_double(env, args[1], &right);
+    if (argc > 2) napi_get_value_double(env, args[2], &leftTrigger);
+    if (argc > 3) napi_get_value_double(env, args[3], &rightTrigger);
     
     @autoreleasepool {
-        [[XboxControllerManager sharedManager] setVibrationWithLeftMotor:(float)leftMotor rightMotor:(float)rightMotor];
+        [[XboxControllerManager sharedManager] sendRumbleLeft:(float)left
+                                                        right:(float)right
+                                                  leftTrigger:(float)leftTrigger
+                                                 rightTrigger:(float)rightTrigger];
     }
     
     return nullptr;
@@ -149,7 +154,9 @@ napi_value Init(napi_env env, napi_value exports) {
         { "start", nullptr, Start, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "stop", nullptr, Stop, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "isConnected", nullptr, IsConnected, nullptr, nullptr, nullptr, napi_default, nullptr },
-        { "setVibration", nullptr, SetVibration, nullptr, nullptr, nullptr, napi_default, nullptr }
+        { "setRumble", nullptr, SetRumble, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "sendRumble", nullptr, SetRumble, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "setVibration", nullptr, SetRumble, nullptr, nullptr, nullptr, napi_default, nullptr }
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;

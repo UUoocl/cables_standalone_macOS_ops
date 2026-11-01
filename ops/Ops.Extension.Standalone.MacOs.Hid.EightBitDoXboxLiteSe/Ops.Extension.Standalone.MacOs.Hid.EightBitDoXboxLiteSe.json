@@ -8,32 +8,32 @@
             {
                 "type": 0,
                 "name": "Active",
-                "subType": "boolean",
-                "group": "Controls"
+                "group": "Controls",
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Rumble Left",
-                "subType": "number",
-                "group": "Rumble"
+                "group": "Rumble",
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Rumble Right",
-                "subType": "number",
-                "group": "Rumble"
+                "group": "Rumble",
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Rumble Left Trigger",
-                "subType": "number",
-                "group": "Rumble"
+                "group": "Rumble",
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Rumble Right Trigger",
-                "subType": "number",
-                "group": "Rumble"
+                "group": "Rumble",
+                "subType": "number"
             },
             {
                 "type": 1,
@@ -43,164 +43,141 @@
             {
                 "type": 0,
                 "name": "Send Rumble on Change",
-                "subType": "boolean",
-                "group": "Rumble"
+                "group": "Rumble",
+                "subType": "boolean"
             }
         ],
         "portsOut": [
             {
                 "type": 1,
-                "name": "On Event",
-                "group": "Status"
+                "name": "On Event"
             },
             {
                 "type": 0,
                 "name": "Is Connected",
-                "subType": "boolean",
-                "group": "Status"
+                "subType": "boolean"
             },
             {
                 "type": 5,
-                "name": "Status",
-                "group": "Status"
+                "name": "Status"
             },
             {
                 "type": 3,
-                "name": "Buttons Pressed",
-                "group": "Status"
+                "name": "Buttons Pressed"
             },
             {
                 "type": 0,
                 "name": "LS X",
-                "subType": "number",
-                "group": "Sticks & Triggers"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "LS Y",
-                "subType": "number",
-                "group": "Sticks & Triggers"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "RS X",
-                "subType": "number",
-                "group": "Sticks & Triggers"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "RS Y",
-                "subType": "number",
-                "group": "Sticks & Triggers"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "LT",
-                "subType": "number",
-                "group": "Sticks & Triggers"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "RT",
-                "subType": "number",
-                "group": "Sticks & Triggers"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "A",
-                "subType": "boolean",
-                "group": "Face Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "B",
-                "subType": "boolean",
-                "group": "Face Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "X",
-                "subType": "boolean",
-                "group": "Face Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Y",
-                "subType": "boolean",
-                "group": "Face Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "DPad Up",
-                "subType": "boolean",
-                "group": "D-Pad"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "DPad Down",
-                "subType": "boolean",
-                "group": "D-Pad"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "DPad Left",
-                "subType": "boolean",
-                "group": "D-Pad"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "DPad Right",
-                "subType": "boolean",
-                "group": "D-Pad"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "LB",
-                "subType": "boolean",
-                "group": "Shoulders & Sticks"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "RB",
-                "subType": "boolean",
-                "group": "Shoulders & Sticks"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "LS Click",
-                "subType": "boolean",
-                "group": "Shoulders & Sticks"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "RS Click",
-                "subType": "boolean",
-                "group": "Shoulders & Sticks"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Menu",
-                "subType": "boolean",
-                "group": "System Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "View",
-                "subType": "boolean",
-                "group": "System Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Guide",
-                "subType": "boolean",
-                "group": "System Buttons"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Share",
-                "subType": "boolean",
-                "group": "System Buttons"
+                "subType": "boolean"
             }
         ]
-    }
+    },
+    "coreLibs": [
+        "standalone_electron"
+    ]
 }
