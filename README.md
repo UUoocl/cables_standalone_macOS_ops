@@ -1,8 +1,12 @@
 # Cables Standalone macOS (Apple Silicon) Operators
 
-A high-performance collection of native **macOS Apple Silicon (`arm64`)** extension operators for [Cables Standalone](https://cables.gl/standalone). 
+A collection of native **macOS** extension operators built exclusively for **[Cables Standalone](https://cables.gl/standalone)** (the Electron desktop application).
 
-This library bridges Cables.gl with native macOS system APIs, hardware controllers, Apple Neural Engine (ANE), Metal graphics, and inter-application video streaming frameworks—unlocking low-latency, zero-overhead hardware integration directly in visual programming patches.
+> [!IMPORTANT]
+> **Cables Standalone Only — Not Compatible with Cables.gl Web**
+> These macOS-specific operators require the **Cables Standalone** Electron/Node.js runtime to load native addons (`.node`), access Apple frameworks, and run local macOS processes. **[Cables.gl](https://cables.gl)** (the browser-based web version) is **not compatible** with these operators.
+
+This library bridges Cables Standalone with native macOS system APIs, hardware controllers, the Apple Neural Engine (ANE), Metal graphics, macOS Shortcuts, and inter-application video streaming frameworks—unlocking low-latency hardware and OS integration directly in your patches.
 
 ---
 
@@ -27,7 +31,7 @@ This library bridges Cables.gl with native macOS system APIs, hardware controlle
 
 ## Overview
 
-[Cables.gl](https://cables.gl) running in Electron / Standalone mode on macOS provides a full WebGL environment, but standard browser APIs cannot access low-level USB IOKit devices, Apple Neural Engine pipelines, system-wide event taps, or native GPU shared surfaces.
+While [Cables.gl](https://cables.gl) runs in a standard web browser, **Cables Standalone** runs inside Electron with full Node.js and native addon support. Standard browser APIs cannot access low-level USB IOKit devices, Apple Neural Engine pipelines, system-wide event taps, native GPU shared surfaces, or local CLI tools—which is why these operators require Cables Standalone on macOS.
 
 These operators are built with native **C++ / Objective-C++ / Swift Node-API addons** and background daemon sidecars compiled natively for **Apple Silicon (`arm64`)**, providing:
 - **Zero-Copy & Asynchronous Video Pipelines**: Direct GPU `IOSurfaceRef` and Double-Buffered Pixel Buffer Objects (PBO) for real-time video exchange with OBS Studio, Resolume, TouchDesigner, and MadMapper via Syphon.
@@ -46,6 +50,7 @@ These operators are built with native **C++ / Objective-C++ / Swift Node-API add
 | **Hardware HID** | Apple `IOKit`, `IOHIDManager` | Plug-and-play communication with Stream Decks, jog wheels, and gamepads. |
 | **UVC / PTZ Control** | Apple IOKit USB interfaces, Swift sidecars | Complete control over camera zoom, focus, exposure, and PTZ coordinates. |
 | **Input Event Taps** | Apple `CoreGraphics` (`CGEventTap`, `CGEventPost`) | Global keyboard and mouse tracking/automation across all macOS workspaces. |
+| **macOS Shortcuts** | macOS `shortcuts` CLI, Node.js `child_process` | Non-blocking execution of Apple Shortcuts with JSON stdin/stdout piping. |
 
 ---
 
@@ -129,7 +134,7 @@ High-performance real-time video exchange with OBS Studio, Resolume Arena, MadMa
 
 ### 2. Apple Frameworks & System Intelligence
 
-Hardware-accelerated AI and macOS desktop state awareness.
+Hardware-accelerated AI, macOS desktop state awareness, and Shortcuts automation.
 
 #### Operators:
 - **`Ops.Extension.Standalone.MacOs.AppleFramework.PersonSegmentation`**
@@ -138,6 +143,9 @@ Hardware-accelerated AI and macOS desktop state awareness.
 - **`Ops.Extension.Standalone.MacOs.ActiveApp`**
   - Real-time tracking of the frontmost focused application and window title on macOS.
   - **Features**: Outputs application localized name, bundle ID, process ID (PID), and document window title; triggers `On Changed` on focus transitions; configurable polling interval.
+- **`Ops.Extension.Standalone.MacOs.ShortcutsCli`**
+  - Runs a macOS Shortcut asynchronously using the macOS `shortcuts` CLI (`shortcuts run`) in a non-blocking child process.
+  - **Features**: Non-blocking `child_process.spawn` execution so the patch render loop never stalls; optional `Input Payload` serialized as JSON via stdin (`--input-path -`); captures `Stdout`, `Stderr`, `Exit Code`, and `Running` state; automatically parses valid JSON stdout into `JSON Output`; cleanly terminates active child processes when the op is deleted.
 
 ---
 
@@ -336,4 +344,4 @@ If you want to unblock all operators and frameworks at once in a single command:
 
 ## License
 
-MIT License. Designed for use with [Cables.gl](https://cables.gl) and Cables Standalone.
+MIT License. Designed for use with [Cables Standalone](https://cables.gl/standalone) on macOS.

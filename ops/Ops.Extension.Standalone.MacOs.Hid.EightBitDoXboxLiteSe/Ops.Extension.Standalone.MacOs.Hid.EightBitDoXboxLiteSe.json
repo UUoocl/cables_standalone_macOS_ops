@@ -179,5 +179,7 @@
     },
     "coreLibs": [
         "standalone_electron"
-    ]
+    ],
+    "created": 1793569982670,
+    "license": "MIT"
 }

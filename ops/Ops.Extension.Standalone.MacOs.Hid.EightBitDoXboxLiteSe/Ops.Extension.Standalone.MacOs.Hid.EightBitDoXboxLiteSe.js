@@ -9,42 +9,42 @@ const fs = op.require("fs");
 
 const
     inActive = op.inBool("Active", false),
-    
-    inRumbleLeft = op.inValue("Rumble Left", 0.0),
-    inRumbleRight = op.inValue("Rumble Right", 0.0),
-    inRumbleLeftTrigger = op.inValue("Rumble Left Trigger", 0.0),
-    inRumbleRightTrigger = op.inValue("Rumble Right Trigger", 0.0),
-    inTriggerRumble = op.inTrigger("Trigger Rumble"),
+
+    inRumbleLeft = op.inFloatSlider("Rumble Left", 0.0),
+    inRumbleRight = op.inFloatSlider("Rumble Right", 0.0),
+    inRumbleLeftTrigger = op.inFloatSlider("Rumble Left Trigger", 0.0),
+    inRumbleRightTrigger = op.inFloatSlider("Rumble Right Trigger", 0.0),
+    inTriggerRumble = op.inTriggerButton("Trigger Rumble"),
     inSendOnChange = op.inBool("Send Rumble on Change", false),
-    
+
     outTrigger = op.outTrigger("On Event"),
-    outIsConnected = op.outBool("Is Connected", false),
+    outIsConnected = op.outBoolNum("Is Connected", false),
     outStatus = op.outString("Status", "Stopped"),
     outButtonsPressed = op.outArray("Buttons Pressed"),
-    
+
     outLSX = op.outNumber("LS X"),
     outLSY = op.outNumber("LS Y"),
     outRSX = op.outNumber("RS X"),
     outRSY = op.outNumber("RS Y"),
     outLT = op.outNumber("LT"),
     outRT = op.outNumber("RT"),
-    
-    outA = op.outBool("A", false),
-    outB = op.outBool("B", false),
-    outX = op.outBool("X", false),
-    outY = op.outBool("Y", false),
-    outDpadUp = op.outBool("DPad Up", false),
-    outDpadDown = op.outBool("DPad Down", false),
-    outDpadLeft = op.outBool("DPad Left", false),
-    outDpadRight = op.outBool("DPad Right", false),
-    outLB = op.outBool("LB", false),
-    outRB = op.outBool("RB", false),
-    outLSClick = op.outBool("LS Click", false),
-    outRSClick = op.outBool("RS Click", false),
-    outMenu = op.outBool("Menu", false),
-    outView = op.outBool("View", false),
-    outGuide = op.outBool("Guide", false),
-    outShare = op.outBool("Share", false);
+
+    outA = op.outBoolNum("A", false),
+    outB = op.outBoolNum("B", false),
+    outX = op.outBoolNum("X", false),
+    outY = op.outBoolNum("Y", false),
+    outDpadUp = op.outBoolNum("DPad Up", false),
+    outDpadDown = op.outBoolNum("DPad Down", false),
+    outDpadLeft = op.outBoolNum("DPad Left", false),
+    outDpadRight = op.outBoolNum("DPad Right", false),
+    outLB = op.outBoolNum("LB", false),
+    outRB = op.outBoolNum("RB", false),
+    outLSClick = op.outBoolNum("LS Click", false),
+    outRSClick = op.outBoolNum("RS Click", false),
+    outMenu = op.outBoolNum("Menu", false),
+    outView = op.outBoolNum("View", false),
+    outGuide = op.outBoolNum("Guide", false),
+    outShare = op.outBoolNum("Share", false);
 
 op.setPortGroup("Controls", [inActive]);
 op.setPortGroup("Rumble", [
@@ -127,7 +127,7 @@ function initAddon() {
 
 function handleAddonEvent(jsonStr) {
     if (!jsonStr) return;
-    
+
     try {
         const event = JSON.parse(jsonStr);
         if (event.type === "info") {
@@ -141,10 +141,10 @@ function handleAddonEvent(jsonStr) {
             outRSY.set(event.rs[1]);
             outLT.set(event.lt);
             outRT.set(event.rt);
-            
+
             const pressed = event.buttons || [];
             outButtonsPressed.set(pressed);
-            
+
             outA.set(pressed.includes("A"));
             outB.set(pressed.includes("B"));
             outX.set(pressed.includes("X"));
@@ -161,7 +161,7 @@ function handleAddonEvent(jsonStr) {
             outView.set(pressed.includes("View"));
             outGuide.set(pressed.includes("Guide"));
             outShare.set(pressed.includes("Share"));
-            
+
             outTrigger.trigger();
         }
     } catch (e) {
@@ -172,11 +172,11 @@ function handleAddonEvent(jsonStr) {
 function ensureInitialized() {
     if (initialized) return true;
     if (!initAddon()) return false;
-    
+
     try {
         addon.start(handleAddonEvent);
         initialized = true;
-        
+
         const connected = addon.isConnected();
         outIsConnected.set(connected);
         outStatus.set(connected ? "Connected" : "Searching...");
@@ -190,12 +190,12 @@ function ensureInitialized() {
 function writeRumble() {
     if (!addon) return;
     if (!outIsConnected.get()) return;
-    
+
     const left = parseFloat(inRumbleLeft.get()) || 0;
     const right = parseFloat(inRumbleRight.get()) || 0;
     const leftTrigger = parseFloat(inRumbleLeftTrigger.get()) || 0;
     const rightTrigger = parseFloat(inRumbleRightTrigger.get()) || 0;
-    
+
     try {
         addon.setRumble(left, right, leftTrigger, rightTrigger);
     } catch (e) {
@@ -214,7 +214,7 @@ inActive.onChange = () => {
         ensureInitialized();
     } else {
         if (addon) {
-            try { addon.stop(); } catch (e) {}
+            try { addon.stop(); } catch (e) { }
             initialized = false;
         }
         outIsConnected.set(false);
@@ -230,7 +230,7 @@ inRumbleRightTrigger.onChange = handleRumbleChange;
 
 op.onDelete = () => {
     if (addon) {
-        try { addon.stop(); } catch (e) {}
+        try { addon.stop(); } catch (e) { }
         initialized = false;
     }
 };
