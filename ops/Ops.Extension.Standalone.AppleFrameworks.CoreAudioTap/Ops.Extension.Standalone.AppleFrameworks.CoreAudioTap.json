@@ -1,0 +1,282 @@
+{
+    "id": "0B7E6A2E-9BD8-4D04-B472-E40B04245CB5",
+    "created": 1782944100000,
+    "license": "MIT",
+    "authorName": "Antigravity",
+    "changelog": [
+        {
+            "message": "op created for AppleFrameworks.CoreAudioTap",
+            "type": "new op",
+            "author": "Antigravity",
+            "date": 1782944100000
+        }
+    ],
+    "layout": {
+        "portsIn": [
+            {
+                "type": 1,
+                "name": "Update",
+                "group": "Controls"
+            },
+            {
+                "type": 0,
+                "name": "Active",
+                "group": "Controls",
+                "subType": "boolean"
+            },
+            {
+                "type": 5,
+                "name": "Capture Type",
+                "values": [
+                    "System Audio Capture",
+                    "Window Audio Capture"
+                ],
+                "group": "Source Settings"
+            },
+            {
+                "type": 5,
+                "name": "Source",
+                "values": [
+                    "None",
+                    "CursorUIViewService -  (PID: 894)",
+                    "Window Server -  (PID: 400)",
+                    "CursorUIViewService -  (PID: 894)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "CursorUIViewService -  (PID: 894)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "MainStage -  (PID: 3563)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "MainStage - Untitled Concert (PID: 3563)",
+                    "cables - cables - 0.12.1 - /Users/jonwood/Github_ (PID: 6215)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "MainStage - MainStage (PID: 3563)",
+                    "CursorUIViewService -  (PID: 894)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "MainStage -  (PID: 3563)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "MainStage -  (PID: 3563)",
+                    "Activity Monitor -  (PID: 5402)",
+                    "MainStage -  (PID: 3563)",
+                    "Activity Monitor - Activity Monitor (PID: 5402)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "Google Chrome -  (PID: 3465)",
+                    "MainStage -  (PID: 3563)",
+                    "MainStage -  (PID: 3563)",
+                    "AutoFill -  (PID: 3491)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Google Chrome - Processing 5 Community Forum …ember 14,  (PID: 3465)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Antigravity IDE - Chataigne Community Modules — keynote.js (PID: 943)",
+                    "Finder - ops (PID: 620)",
+                    "Antigravity IDE - cables_standalone_macOS_ops (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Google Chrome -  (PID: 3465)",
+                    "AutoFill -  (PID: 1279)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Spotlight -  (PID: 775)",
+                    "AutoFill -  (PID: 902)",
+                    "GlobalProtect -  (PID: 758)",
+                    "GlobalProtect - GlobalProtect (PID: 758)",
+                    "Finder -  (PID: 620)",
+                    "nsattributedstringagent -  (PID: 872)",
+                    "Universal Control -  (PID: 787)",
+                    "nsattributedstringagent -  (PID: 2478)",
+                    "Window Server -  (PID: 400)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Antigravity IDE -  (PID: 943)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Google Chrome -  (PID: 3465)",
+                    "Antigravity IDE - cablesStudio — Ops.Extension.Standalone. (PID: 943)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Window Server -  (PID: 400)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder -  (PID: 620)",
+                    "Finder - cablesStudio (PID: 620)"
+                ],
+                "group": "Source Settings"
+            },
+            {
+                "type": 0,
+                "name": "Volume",
+                "group": "Analysis",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "FFT Size index",
+                "group": "Analysis",
+                "subType": "integer"
+            },
+            {
+                "type": 0,
+                "name": "Smoothing",
+                "group": "Analysis",
+                "subType": "number"
+            },
+            {
+                "type": 1,
+                "name": "Refresh",
+                "group": "Controls"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 2,
+                "name": "Audio Node"
+            },
+            {
+                "type": 0,
+                "name": "RMS",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Peak",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Bass",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Mid",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "High",
+                "subType": "number"
+            },
+            {
+                "type": 3,
+                "name": "FFT Spectrum"
+            },
+            {
+                "type": 3,
+                "name": "Waveform"
+            },
+            {
+                "type": 5,
+                "name": "Status"
+            }
+        ]
+    },
+    "coreLibs": [
+        "standalone_electron"
+    ],
+    "summary": "Captures and analyzes system-wide or per-process audio natively using macOS CoreAudio Process Taps (macOS 14.2+).",
+    "docs": {
+        "ports": [
+            {
+                "name": "Update",
+                "text": "Trigger each frame (e.g. from MainLoop) to output RMS, Peak, Bass, Mid, High, FFT Spectrum, and Waveform."
+            },
+            {
+                "name": "Active",
+                "text": "True to start the audio capture tap, false to stop it."
+            },
+            {
+                "name": "Capture Type",
+                "text": "Choose to capture system sound (System Audio Capture) or specific application process audio (Window Audio Capture)."
+            },
+            {
+                "name": "Source",
+                "text": "Select the target screen/system or window from the dynamically populated list."
+            },
+            {
+                "name": "Volume",
+                "text": "Gain multiplier applied to the captured audio and analysis outputs."
+            },
+            {
+                "name": "FFT Size",
+                "text": "FFT window size (spectrum array length is FFT Size / 2)."
+            },
+            {
+                "name": "Smoothing",
+                "text": "Temporal smoothing factor (0 = raw, 0.99 = very smooth)."
+            },
+            {
+                "name": "Refresh",
+                "text": "Manually triggers a query to update the available windows list."
+            },
+            {
+                "name": "Audio Node",
+                "text": "Outputs the captured stereo audio stream as a Web Audio Node compatible object."
+            },
+            {
+                "name": "RMS",
+                "text": "Root mean square audio level (0-1)."
+            },
+            {
+                "name": "Peak",
+                "text": "Peak audio amplitude (0-1)."
+            },
+            {
+                "name": "Bass",
+                "text": "Normalized low-frequency energy (20-250 Hz)."
+            },
+            {
+                "name": "Mid",
+                "text": "Normalized mid-frequency energy (250-2000 Hz)."
+            },
+            {
+                "name": "High",
+                "text": "Normalized high-frequency energy (2000-16000 Hz)."
+            },
+            {
+                "name": "FFT Spectrum",
+                "text": "Normalized frequency magnitude bins (0-1) from Accelerate vDSP FFT."
+            },
+            {
+                "name": "Waveform",
+                "text": "Mono time-domain audio waveform samples (-1 to 1)."
+            },
+            {
+                "name": "Status",
+                "text": "Text status indicating capture states: Stopped, Capturing, or Error."
+            }
+        ]
+    }
+}

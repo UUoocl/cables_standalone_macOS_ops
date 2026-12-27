@@ -1,0 +1,188 @@
+{
+    "id": "e83b72f1-9c44-4a12-b61e-7d2a9f4c103b",
+    "authorName": "cables user",
+    "name": "Ops.Extension.Standalone.MacOs.PowerPointCli",
+    "created": 1797408039000,
+    "license": "MIT",
+    "coreLibs": [
+        "standalone_electron"
+    ],
+    "summary": "Control Microsoft PowerPoint on macOS via osascript (JXA) using direct op inputs.",
+    "layout": {
+        "portsIn": [
+            {
+                "type": 1,
+                "name": "Start",
+                "group": "Playback"
+            },
+            {
+                "type": 1,
+                "name": "Stop",
+                "group": "Playback"
+            },
+            {
+                "type": 1,
+                "name": "Play",
+                "group": "Playback"
+            },
+            {
+                "type": 1,
+                "name": "Next Slide",
+                "group": "Playback"
+            },
+            {
+                "type": 1,
+                "name": "Previous Slide",
+                "group": "Playback"
+            },
+            {
+                "type": 0,
+                "name": "Slide Number",
+                "group": "Navigation",
+                "subType": "integer"
+            },
+            {
+                "type": 1,
+                "name": "Go To Slide",
+                "group": "Navigation"
+            },
+            {
+                "type": 5,
+                "name": "Scene Name",
+                "group": "Scene Metadata"
+            },
+            {
+                "type": 5,
+                "name": "Scene UUID",
+                "group": "Scene Metadata"
+            },
+            {
+                "type": 1,
+                "name": "Set Scene",
+                "group": "Scene Metadata"
+            },
+            {
+                "type": 1,
+                "name": "Get Active Index",
+                "group": "Query"
+            },
+            {
+                "type": 1,
+                "name": "Get Slides",
+                "group": "Query"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 1,
+                "name": "Completed"
+            },
+            {
+                "type": 2,
+                "name": "Result"
+            },
+            {
+                "type": 0,
+                "name": "Active Index",
+                "subType": "number"
+            },
+            {
+                "type": 3,
+                "name": "Slides"
+            },
+            {
+                "type": 0,
+                "name": "Running",
+                "subType": "boolean"
+            },
+            {
+                "type": 1,
+                "name": "Error"
+            },
+            {
+                "type": 5,
+                "name": "Error Message"
+            }
+        ]
+    },
+    "docs": {
+        "ports": [
+            {
+                "name": "Start",
+                "text": "Launch or activate Microsoft PowerPoint."
+            },
+            {
+                "name": "Stop",
+                "text": "Quit Microsoft PowerPoint if running."
+            },
+            {
+                "name": "Play",
+                "text": "Start the slideshow on the active PowerPoint presentation."
+            },
+            {
+                "name": "Next Slide",
+                "text": "Advance to the next build/slide while playing, or the next non-skipped slide while editing."
+            },
+            {
+                "name": "Previous Slide",
+                "text": "Go back to the previous build/slide while playing, or the previous non-skipped slide while editing."
+            },
+            {
+                "name": "Slide Number",
+                "text": "1-based non-skipped slide number used by Go To Slide and Set Scene."
+            },
+            {
+                "name": "Go To Slide",
+                "text": "Jump to the specified Slide Number."
+            },
+            {
+                "name": "Scene Name",
+                "text": "Scene name to store in the slide's presenter notes metadata."
+            },
+            {
+                "name": "Scene UUID",
+                "text": "Optional UUID to store in the slide's presenter notes metadata if not already set."
+            },
+            {
+                "name": "Set Scene",
+                "text": "Update the presenter notes metadata on Slide Number with Scene Name and Scene UUID."
+            },
+            {
+                "name": "Get Active Index",
+                "text": "Query the currently selected/playing slide number."
+            },
+            {
+                "name": "Get Slides",
+                "text": "Query all non-skipped slides and their presenter notes metadata."
+            },
+            {
+                "name": "Completed",
+                "text": "Triggered when a command succeeds."
+            },
+            {
+                "name": "Result",
+                "text": "Full parsed JSON result object returned by PowerPoint JXA."
+            },
+            {
+                "name": "Active Index",
+                "text": "Active slide number returned by the command, if applicable."
+            },
+            {
+                "name": "Slides",
+                "text": "Array of non-skipped slide objects returned by Get Slides."
+            },
+            {
+                "name": "Running",
+                "text": "True while osascript is executing a command."
+            },
+            {
+                "name": "Error",
+                "text": "Triggered if the command or osascript fails."
+            },
+            {
+                "name": "Error Message",
+                "text": "Error description when Error triggers."
+            }
+        ]
+    }
+}
