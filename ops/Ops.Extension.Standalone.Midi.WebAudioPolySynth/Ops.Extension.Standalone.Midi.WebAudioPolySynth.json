@@ -1,0 +1,135 @@
+{
+    "id": "d4e8a1b3-7c29-4f5a-8e12-6b3d9f0a4c18",
+    "created": 1797895200000,
+    "license": "MIT",
+    "authorName": "Antigravity",
+    "changelog": [
+        {
+            "message": "op created for zero-dependency polyphonic Web Audio synthesis in Cables Standalone",
+            "type": "new op",
+            "author": "Antigravity",
+            "date": 1797895200000
+        }
+    ],
+    "layout": {
+        "portsIn": [
+            {
+                "type": 1,
+                "name": "Note On"
+            },
+            {
+                "type": 1,
+                "name": "Note Off"
+            },
+            {
+                "type": 1,
+                "name": "All Notes Off"
+            },
+            {
+                "type": 0,
+                "name": "MIDI Note",
+                "subType": "integer"
+            },
+            {
+                "type": 0,
+                "name": "Velocity",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Preset index",
+                "subType": "integer"
+            },
+            {
+                "type": 5,
+                "name": "Preset"
+            },
+            {
+                "type": 0,
+                "name": "Master Gain",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Filter / LPF (0-1)",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Pan (0-1)",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Reverb Mix",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Attack (s)",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Decay (s)",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Sustain",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Release (s)",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Max Polyphony",
+                "subType": "integer"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 0,
+                "name": "Active Voices",
+                "subType": "number"
+            },
+            {
+                "type": 5,
+                "name": "Status"
+            }
+        ]
+    },
+    "summary": "Zero-dependency polyphonic Web Audio synthesizer with presets, ADSR envelope, low-pass filter, pan, and stereo reverb.",
+    "docs": {
+        "ports": [
+            {
+                "name": "Note On",
+                "text": "Trigger to start a voice using `MIDI Note` and `Velocity`."
+            },
+            {
+                "name": "Note Off",
+                "text": "Trigger to release the active voice for `MIDI Note`."
+            },
+            {
+                "name": "All Notes Off",
+                "text": "Immediately stops all active voices."
+            },
+            {
+                "name": "Preset",
+                "text": "Synth voice character: `Warm EP`, `Ambient Pad`, `Kalimba`, `Sine`, `Triangle`, or `Sawtooth`."
+            },
+            {
+                "name": "Filter / LPF (0-1)",
+                "text": "Normalized low-pass filter cutoff (220 Hz to 12 kHz)."
+            },
+            {
+                "name": "Pan (0-1)",
+                "text": "Stereo pan position (`0` = left, `0.5` = center, `1` = right)."
+            }
+        ]
+    },
+    "isReleased": true
+}

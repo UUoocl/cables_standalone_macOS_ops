@@ -1,0 +1,93 @@
+{
+    "id": "e7a1c4b2-8f30-4d91-9a6e-1c5b3d7f2a01",
+    "created": 1798616495000,
+    "license": "MIT",
+    "authorName": "Antigravity",
+    "changelog": [
+        {
+            "message": "op created to map KeyboardMonitor events to 8 Piano Genie buttons with repeat filtering and debounce",
+            "type": "new op",
+            "author": "Antigravity",
+            "date": 1798616495000
+        }
+    ],
+    "layout": {
+        "portsIn": [
+            {
+                "type": 1,
+                "name": "On Press",
+                "group": "Keyboard Input"
+            },
+            {
+                "type": 1,
+                "name": "On Release",
+                "group": "Keyboard Input"
+            },
+            {
+                "type": 5,
+                "name": "Key",
+                "group": "Keyboard Input"
+            },
+            {
+                "type": 5,
+                "name": "Modifiers",
+                "group": "Keyboard Input"
+            },
+            {
+                "type": 2,
+                "name": "Key Event",
+                "group": "Keyboard Input"
+            },
+            {
+                "type": 0,
+                "name": "Mapping Mode index",
+                "subType": "integer",
+                "group": "Mapping & Filter"
+            },
+            {
+                "type": 5,
+                "name": "Mapping Mode",
+                "group": "Mapping & Filter"
+            },
+            {
+                "type": 0,
+                "name": "Debounce ms",
+                "subType": "integer",
+                "group": "Mapping & Filter"
+            },
+            {
+                "type": 0,
+                "name": "Ignore Held Repeats",
+                "subType": "boolean",
+                "group": "Mapping & Filter"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 5,
+                "name": "Key ID Out",
+                "group": "Genie Output"
+            },
+            {
+                "type": 0,
+                "name": "Button Index",
+                "subType": "number",
+                "group": "Genie Output"
+            },
+            {
+                "type": 1,
+                "name": "Button Down",
+                "group": "Genie Output"
+            },
+            {
+                "type": 1,
+                "name": "Button Up",
+                "group": "Genie Output"
+            }
+        ]
+    },
+    "summary": "Maps global keyboard input to 8 Piano Genie buttons (0-7) with repeat filtering and debounce.",
+    "docs": {
+        "ports": []
+    }
+}

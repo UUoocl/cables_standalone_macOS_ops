@@ -1,0 +1,103 @@
+{
+    "id": "f3b9d2a1-4c7e-48a0-b512-9e6d0c3a8f14",
+    "created": 1798616600000,
+    "license": "MIT",
+    "authorName": "Antigravity",
+    "changelog": [
+        {
+            "message": "op created for offline local Magenta Piano Genie inference",
+            "type": "new op",
+            "author": "Antigravity",
+            "date": 1798616600000
+        }
+    ],
+    "layout": {
+        "portsIn": [
+            {
+                "type": 5,
+                "name": "Checkpoint Folder",
+                "group": "Model & Expression"
+            },
+            {
+                "type": 5,
+                "name": "Key ID In",
+                "group": "Genie Input"
+            },
+            {
+                "type": 0,
+                "name": "Button Index",
+                "group": "Genie Input",
+                "subType": "integer"
+            },
+            {
+                "type": 1,
+                "name": "Button Down",
+                "group": "Genie Input"
+            },
+            {
+                "type": 1,
+                "name": "Button Up",
+                "group": "Genie Input"
+            },
+            {
+                "type": 0,
+                "name": "Temperature",
+                "group": "Model & Expression",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Velocity",
+                "group": "Model & Expression",
+                "subType": "integer"
+            },
+            {
+                "type": 1,
+                "name": "Reset State",
+                "group": "Model & Expression"
+            },
+            {
+                "type": 1,
+                "name": "All Notes Off",
+                "group": "Model & Expression"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 0,
+                "name": "MIDI Note Out",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Velocity Out",
+                "subType": "number"
+            },
+            {
+                "type": 1,
+                "name": "Note On"
+            },
+            {
+                "type": 1,
+                "name": "Note Off"
+            },
+            {
+                "type": 0,
+                "name": "Ready",
+                "subType": "boolean"
+            },
+            {
+                "type": 5,
+                "name": "Status"
+            }
+        ]
+    },
+    "coreLibs": [
+        "standalone_electron"
+    ],
+    "dependencies": [],
+    "summary": "Runs Google Magenta Piano Genie locally offline to map 8 buttons (0-7) to expressive 88-key MIDI piano notes (21-108).",
+    "docs": {
+        "ports": []
+    }
+}
